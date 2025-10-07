@@ -1,0 +1,73 @@
+<html>
+<head>
+    <title>Home - DnD Campaign</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background-color: #8d0000;
+            color: #f5e6c8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #3a1414;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .navbar a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 20px;
+            font-size: 1.1em;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .navbar a:hover {
+            color: #f5e6c8;
+            transform: scale(1.1);
+        }
+
+        .App {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .App-logo {
+            max-height: 120px;
+        }
+
+        h1 {
+            color: #d4af37;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #c8a951;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/search">🔍 Search</a>
+        <a href="/docs">📜 Doc</a>
+    </div>
+
+    <div class="App">
+        <header class="App-header">
+            <img src="{{ url_for('static', filename='golDnD.png') }}" class="App-logo" alt="logo" />
+            <h1>Welcome to the DnD Campaign Portal</h1>
+            <p>search the characters for le campaign</p>
+        </header>
+    </div>
+</body>
+</html>

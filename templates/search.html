@@ -1,0 +1,198 @@
+<html>
+<head>
+    <title>DnD Campaign Characters</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background-color: #8d0000; /* dark red background */
+            color: #f5e6c8; /* parchment gold text */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* === NAVIGATION BAR === */
+        .navbar {
+            background-color: #3a1414;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .navbar a {
+            color: #d4af37; /* metallic gold */
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 20px;
+            font-size: 1.1em;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .navbar a:hover {
+            color: #f5e6c8;
+            transform: scale(1.1);
+        }
+
+        .App {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .App-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .App-logo {
+            max-height: 120px;
+        }
+
+        h1 {
+            margin: 10px 0;
+            color: #d4af37; /* metallic gold */
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+
+        form {
+            margin: 20px 0;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 60%;
+            max-width: 400px;
+            border: 1px solid #d4af37;
+            border-radius: 20px;
+            background-color: #3a1414;
+            color: #f5e6c8;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #c8a951;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #a31d1d, #d62828);
+            color: #f5e6c8;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            transition: transform 0.15s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #d62828, #a31d1d);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            background-color: #3a1414;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #a31d1d;
+            color: #f5e6c8;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #4a1b1b;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #3a1414;
+        }
+
+        tr:hover {
+            background-color: #5a1f1f;
+        }
+
+        .no-results {
+            margin-top: 20px;
+            font-style: italic;
+            color: #c8a951;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/search">🔍 Search</a>
+        <a href="/docs">📜 Doc</a>
+    </div>
+
+    <div class="App">
+        <header class="App-header">
+            <img src="{{ url_for('static', filename='golDnD.png') }}" class="App-logo" alt="logo" />
+            <h1>DnD Campaign Characters</h1>
+
+            <!-- Single search bar with autocomplete off -->
+            <form method="post" action="">
+              <input type="text" 
+                     name="search_term" 
+                     placeholder="Search by Name or Class" 
+                     value="{{ request.form.get('search_term', '') }}" 
+                     autocomplete="off">
+              <button type="submit">Search</button>
+            </form>
+
+            <h2>Characters</h2>
+
+            {% if not members %}
+              <p class="no-results">No results found.</p>
+            {% else %}
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Level</th>
+                    <th>STR</th>
+                    <th>DEX</th>
+                    <th>CON</th>
+                    <th>INT</th>
+                    <th>WIS</th>
+                    <th>CHA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for member in members %}
+                  <tr>
+                    <td>{{ member.Charecters_Name }}</td>
+                    <td>{{ member.Charecters_Class }}</td>
+                    <td>{{ member.Charecters_Level }}</td>
+                    <td>{{ member.Charecters_STR }}</td>
+                    <td>{{ member.Charecters_DEX }}</td>
+                    <td>{{ member.Charecters_CON }}</td>
+                    <td>{{ member.Charecters_INT }}</td>
+                    <td>{{ member.Charecters_WIS }}</td>
+                    <td>{{ member.Charecters_CHA }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% endif %}
+        </header>
+    </div>
+</body>
+</html>
