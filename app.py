@@ -11,17 +11,21 @@ def get_db_characters():
         g.db.row_factory = sqlite3.Row
     return g.db
 
+
+
 @app.teardown_appcontext
 def close_db(exception):
     db = g.pop("db", None)
     if db is not None:
         db.close()
 
-# === ROUTES ===
+#main page
 
 @app.route("/", methods=["GET"])
 def home_page():
     return render_template("home.html", title="Home")
+
+#search page
 
 @app.route("/search", methods=["GET", "POST"])
 def search_page():
@@ -32,11 +36,13 @@ def search_page():
     
     return render_template("search.html", title="Character Search", members=members)
 
+#doc page
+
 @app.route("/docs", methods=["GET"])
 def docs_page():
     return render_template("docs.html", title="Documentation")
 
-# === SEARCH FUNCTION ===
+#SEARCH
 
 def db_search(search_term):
     db = get_db_characters()
@@ -54,10 +60,11 @@ def db_search(search_term):
     data = cur.fetchall()
 
     if data:
-        print("DEBUG row keys:", data[0].keys())  # <-- will show exact column names
+        print("DEBUG row keys:", data[0].keys()) 
 
     return [dict(row) for row in data]
 
+#port name
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)

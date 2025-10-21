@@ -5,13 +5,13 @@
     <style>
         body {
             font-family: Georgia, serif;
-            background-color: #8d0000; /* dark red background */
-            color: #f5e6c8; /* parchment gold text */
+            background-color: #8d0000; /* dark red */
+            color: #f5e6c8; /* gold */
             margin: 0;
             padding: 0;
         }
 
-        /* === NAVIGATION BAR === */
+        /* nav bar */
         .navbar {
             background-color: #3a1414;
             display: flex;
@@ -51,7 +51,7 @@
 
         h1 {
             margin: 10px 0;
-            color: #d4af37; /* metallic gold */
+            color: #d4af37; /* metal gold */
             text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
         }
 
@@ -134,7 +134,7 @@
     </style>
 </head>
 <body>
-    <!-- Navigation Menu -->
+    <!-- Menu -->
     <div class="navbar">
         <a href="/">🏠 Home</a>
         <a href="/search">🔍 Search</a>
@@ -146,7 +146,6 @@
             <img src="{{ url_for('static', filename='golDnD.png') }}" class="App-logo" alt="logo" />
             <h1>DnD Campaign Characters</h1>
 
-            <!-- Single search bar with autocomplete off -->
             <form method="post" action="">
               <input type="text" 
                      name="search_term" 
